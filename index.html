@@ -1,53 +1,174 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mathys Metry</title>
-  <meta name="description" content="Le site de Mathys Metry.">
-  <meta property="og:title" content="Mathys Metry">
-  <meta property="og:description" content="Le site de Mathys Metry.">
-  <meta property="og:type" content="website">
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 24px;
-      background: #fff;
-      color: #111;
-      font-family: system-ui, "Segoe UI", sans-serif;
-    }
-    h1 { margin: 0; font-size: 18px; font-weight: 600; }
-    .jeux {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
-      gap: 16px;
-      margin-top: 24px;
-    }
-    .jeux a {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 120px;
-      padding: 16px;
-      border: 2px solid #111;
-      border-radius: 8px;
-      color: inherit;
-      font-size: 18px;
-      font-weight: 600;
-      text-align: center;
-      text-decoration: none;
-      overflow-wrap: anywhere;
-    }
-    .jeux a:hover, .jeux a:focus-visible { background: #111; color: #fff; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathys Metry : mes jeux</title>
+<meta name="description" content="Le site de Mathys Metry : tous ses jeux, à jouer directement dans le navigateur.">
+<link rel="canonical" href="https://mathysmetry.github.io/">
+<meta property="og:title" content="Mathys Metry : mes jeux">
+<meta property="og:description" content="Tous les jeux de Mathys Metry, à jouer directement dans le navigateur.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mathysmetry.github.io/">
+<meta name="theme-color" content="#ffc62b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23d92d27'/%3E%3Cpath d='M6 4l6 4-6 4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Unbounded:wght@800&display=swap">
+<style>
+:root{--fond:#ffc62b;--fonce:#f0ad0c;--encre:#1d1408;--rouge:#d92d27}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--fond);color:var(--encre);color-scheme:light;font:400 17px/1.5 Figtree,"Segoe UI",system-ui,sans-serif}
+header,main,footer{width:100%;max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+h1,h2,p{margin:0}
+h1,h2{font-family:Unbounded,"Arial Black","Segoe UI",sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+header{padding-block:clamp(28px,4.5vw,52px) clamp(20px,3vw,32px);display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px}
+h1{font-size:clamp(32px,5.4vw,52px)}
+header p{max-width:30ch;font-size:18px;font-weight:600;line-height:1.35}
+
+/* Les jeux : le premier prend toute la largeur, les suivants se rangent dessous */
+main{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);align-content:start}
+.jeu{display:flex;flex-direction:column;overflow:hidden;border-radius:20px;background:var(--teinte,var(--rouge));color:#fff;text-decoration:none;transition:transform .18s ease}
+.jeu:first-child{grid-column:1/-1}
+.jeu .image{display:block;width:100%;height:clamp(200px,25vw,250px);object-fit:cover}
+.jeu:first-child .image{height:clamp(220px,40vw,460px)}
+.texte{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:clamp(18px,2.4vw,28px)}
+.texte h2{font-size:clamp(23px,2.8vw,34px);margin-bottom:8px}
+.texte p{max-width:52ch}
+.jouer{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:26px;background:#fff;color:var(--encre);font-size:18px;font-weight:600}
+.jouer svg{width:14px;height:16px;fill:currentColor}
+a.jeu:hover{transform:translateY(-4px)}
+a.jeu:hover .jouer{background:var(--encre);color:#fff}
+a.jeu:focus-visible{outline:4px solid var(--encre);outline-offset:4px}
+.voiture{transition:transform .5s ease}
+a.jeu:hover .voiture{transform:translateX(26px)}
+
+/* Emplacements libres */
+.libre{position:relative;height:clamp(150px,19vw,210px);overflow:hidden;border-radius:20px;background:var(--fonce)}
+.libre svg{position:absolute;right:-14px;bottom:-34px;height:112%;width:auto}
+.libre h2{position:absolute;left:clamp(18px,2.4vw,28px);top:clamp(18px,2.4vw,26px);font-size:clamp(17px,2vw,23px)}
+
+footer{padding-block:28px 32px;font-size:16px}
+@media(max-width:600px){
+  .jeu{grid-column:1/-1}
+  .libre svg{height:84%;right:-22px}
+  .jouer{width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){.jeu,.voiture{transition:none}a.jeu:hover,a.jeu:hover .voiture{transform:none}}
+</style>
 </head>
 <body>
-  <h1>Mathys Metry</h1>
 
-  <!-- Un jeu = une ligne : <a href="https://adresse-du-jeu">Nom du jeu</a> -->
-  <main class="jeux">
-  </main>
+<header>
+  <h1>Mathys Metry</h1>
+  <p>Mes jeux, à jouer directement dans le navigateur.</p>
+</header>
+
+<main>
+
+  <!-- JEU : Grand Tour -->
+  <a class="jeu" href="https://claude.ai/artifact/Rq6BBbdYCMu8mNmyk1e6pE">
+    <svg class="image" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="c1" x2="0" y2="1"><stop stop-color="#7cc3ec"/><stop offset="1" stop-color="#dff2fb"/></linearGradient>
+        <linearGradient id="c2" x2="0" y2="1"><stop stop-color="#ff9a4a"/><stop offset="1" stop-color="#ffdc98"/></linearGradient>
+        <linearGradient id="c3" x2="0" y2="1"><stop stop-color="#1a1c48"/><stop offset="1" stop-color="#6a4a94"/></linearGradient>
+        <linearGradient id="c4" x2="0" y2="1"><stop stop-color="#25a9da"/><stop offset="1" stop-color="#bdeef0"/></linearGradient>
+        <linearGradient id="vitre" x2="0" y2="1"><stop stop-color="#7fa3b8"/><stop offset="1" stop-color="#22303c"/></linearGradient>
+        <clipPath id="p1"><path d="M0 0H350L270 440H0z"/></clipPath>
+        <clipPath id="p2"><path d="M350 0H640L560 440H270z"/></clipPath>
+        <clipPath id="p3"><path d="M640 0H930L850 440H560z"/></clipPath>
+        <clipPath id="p4"><path d="M930 0H1200V440H850z"/></clipPath>
+        <path id="caisse" d="M300 440C295 402 304 374 330 364L420 350C470 298 532 274 612 274C684 274 722 308 764 345C832 351 892 370 907 404C915 424 913 446 904 464H837A62 62 0 0 0 713 464H487A62 62 0 0 0 363 464H312C304 458 301 450 300 440z"/>
+        <clipPath id="cc"><use href="#caisse"/></clipPath>
+        <g id="roue">
+          <circle r="53" fill="#17181b"/><circle r="35" fill="#c9ced3"/><circle r="29" fill="#4a4f56"/>
+          <g stroke="#e8ebee" stroke-width="8" stroke-linecap="round"><path d="M0 0V-28M0 0L26.600 -8.700M0 0L16.500 22.600M0 0L-16.500 22.600M0 0L-26.600 -8.700"/></g>
+          <circle r="8" fill="#d92d27"/>
+        </g>
+        <g id="sapin"><path d="M0 -120L34 -62H18L44 -18H-44L-18 -62H-34z" fill="#1f6b5c"/><path d="M0 -120L34 -62H18L44 -18H0z" fill="#154d45"/><path d="M0 -120L17 -91Q0 -80 -17 -91z" fill="#fff"/><path d="M-6 -18H6V0H-6z" fill="#5b3b2a"/></g>
+      </defs>
+
+      <g clip-path="url(#p1)">
+        <path fill="url(#c1)" d="M0 0H360V440H0z"/>
+        <path fill="#b5d9ec" d="M-40 360L70 190L150 280L250 150L380 360z"/>
+        <path fill="#6f9fc4" d="M-60 440L110 130L300 440z"/>
+        <path fill="#4f80aa" d="M110 130L300 440H140L95 300z"/>
+        <path fill="#fff" d="M110 130L167 223L138 212L118 244L92 214L58 226z"/>
+        <path fill="#f4fbff" d="M0 392Q140 350 360 400V440H0z"/>
+        <use href="#sapin" x="52" y="414"/><use href="#sapin" transform="translate(236 408) scale(.8)"/>
+      </g>
+      <g clip-path="url(#p2)">
+        <path fill="url(#c2)" d="M260 0H650V440H260z"/>
+        <circle cx="470" cy="168" r="50" fill="#fff3c9"/>
+        <path fill="#f0a05c" d="M260 330H330L346 262H440L462 330H650V440H260z"/>
+        <path fill="#cf5a2c" d="M470 400L492 214H590L624 400z"/><path fill="#a8421f" d="M556 214H590L624 400H572z"/>
+        <path fill="#e98b45" d="M260 392Q430 350 650 396V440H260z"/>
+        <g fill="none" stroke="#3f7d3b" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="24" d="M388 404V268"/><path stroke-width="17" d="M388 356H352V312M388 336H424V290"/></g>
+      </g>
+      <g clip-path="url(#p3)">
+        <path fill="url(#c3)" d="M550 0H940V440H550z"/>
+        <circle cx="762" cy="142" r="30" fill="#fff1cf"/>
+        <path fill="#4b3a80" d="M550 250H620V200H670V270H720V160H780V230H830V190H890V440H550z"/>
+        <path fill="#241f52" d="M560 440V300H628V130H704V440zM716 440V252H790V440zM802 440V170H866V440z"/>
+        <path fill="#17143b" d="M676 130H704V440H676zM764 252H790V440H764zM842 170H866V440H842z"/>
+        <path stroke="#ffd35c" stroke-width="11" stroke-dasharray="13 17" d="M644 156V430M664 170V430M732 276V430M750 290V430M818 194V430M832 208V430M584 322V430M606 336V430"/>
+      </g>
+      <g clip-path="url(#p4)">
+        <path fill="url(#c4)" d="M840 0H1200V440H840z"/>
+        <g fill="#fff"><ellipse cx="962" cy="232" rx="46" ry="13"/><ellipse cx="986" cy="220" rx="30" ry="14"/></g>
+        <path fill="#0f86b8" d="M840 290H1200V440H840z"/><path fill="#3fb4d6" d="M840 336Q900 326 960 336T1080 336T1200 336V440H840z"/>
+        <path fill="#f7dc9c" d="M840 404Q1010 350 1200 372V440H840z"/>
+        <path fill="none" stroke="#8a5a34" stroke-width="17" stroke-linecap="round" d="M1088 404Q1080 290 1112 196"/>
+        <g fill="#22905a"><path d="M1112 196Q1050 140 994 188Q1056 172 1112 196z"/><path d="M1112 196Q1090 112 1022 112Q1082 140 1112 196z"/><path d="M1112 196Q1064 206 1036 268Q1078 224 1112 196z"/></g>
+        <g fill="#16704a"><path d="M1112 196Q1172 142 1228 192Q1166 174 1112 196z"/><path d="M1112 196Q1130 112 1200 116Q1140 142 1112 196z"/><path d="M1112 196Q1160 208 1186 268Q1146 222 1112 196z"/></g>
+      </g>
+
+      <path fill="#3a3d44" d="M0 434H1200V560H0z"/>
+      <path fill="#f3f3f1" d="M0 434H1200V442H0z"/>
+      <path stroke="#f3f3f1" stroke-width="9" stroke-dasharray="90 60" d="M-20 542H1220"/>
+
+      <g class="voiture">
+        <path fill="#1f2126" d="M296 512Q600 496 916 512Q900 530 604 530T296 512z"/>
+        <path fill="#17181b" d="M318 318H398L390 332H346L352 366H338L332 332H318z"/>
+        <path fill="#101114" d="M355 400H495V476H355zM705 400H845V476H705z"/><use href="#caisse" fill="#e23a32"/>
+        <g clip-path="url(#cc)">
+          <path fill="#a81d1b" d="M290 424Q600 404 920 420V480H290z"/>
+          <path fill="none" stroke="#ff8d7f" stroke-width="7" d="M330 368L422 354C472 302 534 279 612 279C682 279 720 312 762 349C830 355 888 374 904 406"/>
+          <path fill="#ffe9a8" d="M850 372L900 388L906 408L862 396z"/>
+          <path fill="#ffb1a5" d="M298 382H326V402H298z"/>
+        </g>
+        <path fill="url(#vitre)" d="M458 349C498 312 542 295 602 294V349zM618 294C670 296 700 318 734 349H618z"/>
+        <path fill="#fff" opacity=".28" d="M520 349L560 300L584 296L544 349z"/>
+        <path fill="none" stroke="#8f1614" stroke-width="3" d="M610 352V446M500 440H700"/>
+        <circle cx="552" cy="394" r="30" fill="#fff"/>
+        <text x="552" y="404" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="800" font-size="25" fill="#1d1408">GT</text>
+        <path fill="#17181b" d="M487 458H713V474H487zM850 458H908V468H850z"/>
+        <use href="#roue" x="425" y="466"/><use href="#roue" x="775" y="466"/>
+      </g>
+    </svg>
+    <div class="texte">
+      <div>
+        <h2>Grand Tour</h2>
+        <p>Course de voitures en 3D contre des bots, sur quatre circuits : neige, désert, ville de nuit et plage.</p>
+      </div>
+      <span class="jouer"><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0L14 8L0 16z"/></svg>Jouer</span>
+    </div>
+  </a>
+
+  <!-- Emplacements libres : à remplacer par les prochains jeux -->
+  <div class="libre">
+    <svg viewBox="0 0 220 200" aria-hidden="true"><path fill="#d99600" d="M20 150Q20 128 44 128H176Q200 128 200 150V200H20z"/><path fill="#c08400" d="M110 128H176Q200 128 200 150V200H110z"/><path fill="#b87d00" d="M100 62H120V130H100z"/><circle cx="110" cy="48" r="36" fill="#d99600"/><path fill="#c08400" d="M110 12A36 36 0 0 1 110 84Q134 48 110 12z"/><ellipse cx="164" cy="128" rx="17" ry="8" fill="#ffd96b"/></svg>
+    <h2>Bientôt</h2>
+  </div>
+  <div class="libre">
+    <svg viewBox="0 0 220 200" aria-hidden="true"><g transform="rotate(-12 110 110)"><path fill="#ffd96b" d="M110 18L192 58L110 98L28 58z"/><path fill="#d99600" d="M28 58L110 98V196L28 154z"/><path fill="#c08400" d="M192 58L110 98V196L192 154z"/><g fill="#1d1408"><ellipse cx="110" cy="58" rx="12" ry="6.500"/><ellipse cx="50" cy="92" rx="7" ry="10"/><ellipse cx="69" cy="126" rx="7" ry="10"/><ellipse cx="88" cy="160" rx="7" ry="10"/><ellipse cx="132" cy="112" rx="7" ry="10"/><ellipse cx="170" cy="144" rx="7" ry="10"/></g></g></svg>
+    <h2>Bientôt</h2>
+  </div>
+
+</main>
+
+<footer>© Mathys Metry</footer>
+
 </body>
 </html>
